@@ -1,41 +1,36 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace RaktarGyakorlas.Modell
+public class Aru
 {
-    public class Aru
+	public Aru() { }
+    public int Id { get; set; }
+		public string Title { get; set; }
+		public string Description { get; set; }
+		public decimal Price { get; set; }
+
+	
+	
+	public Aru(string row)
+	{
+		string[] adat = row.Split(';');
+		Id = int.Parse(adat[0]);
+		Title = adat[1];
+		Description = adat[2];
+		Price = decimal.Parse(adat[3]);
+	}
+
+    public Aru(string title, string description, decimal price)
     {
-        public Aru()
-        {
-        }
+        Title = title;
+        Description = description;
+        Price = price;
+    }
 
-        public Aru(int id, string title, string description, decimal price)
-        {
-            Id = id;
-            Title = title;
-            Description = description;
-            Price = price;
-        }
 
-        public Aru(string row)
-        {
-            var values = row.Split(';');
-            Id = int.Parse(values[0]);
-            Title = values[1];
-            Description = values[2];
-            Price = decimal.Parse(values[3]);
-        }
-        public int Id { get; set; }
-        public string Title { get; set; } = "";
-        public string Description { get; set; } = string.Empty;
-        public decimal Price { get; set; }
+    public override string ToString()
+    {
+        return $"{Id}: {Title} - {Price} Ft";
 
-        public override string? ToString()
-        {
-            return $"{Id}|\t{Title}|\t{Description}|\t{Price}";
-        }
     }
 }
+

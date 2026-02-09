@@ -1,6 +1,7 @@
-﻿using System;
-using RaktarGyakorlas.Modell;
+﻿using RaktarGyakorlas.Modell;
 using RaktarGyakorlas.Repository;
+using RaktarGyakorlas.Respository;
+using System;
 
 namespace RaktarGyakorlas
 {
@@ -23,7 +24,7 @@ namespace RaktarGyakorlas
                 Console.WriteLine("5 - Áru módosítása");
                 Console.WriteLine("6 - Áru törlése");
                 Console.WriteLine("ESC - Kilépés");
-                Console.WriteLine(); 
+                Console.WriteLine();
                 Console.Write("Választás: ");
 
                 key = Console.ReadKey().Key;
